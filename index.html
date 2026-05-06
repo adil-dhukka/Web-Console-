@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NingaCoda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+        <nav class="landing-nav">
+            <div class="logo">FLUX</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <button onclick="goToConsole()" class="nav-btn">Launch Editor</button>
+            </div>
+        </nav>
+
+        <main class="landing-main">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Code with <br><span class="highlight">Total Clarity</span></h1>
+                    <p>FLUX is a professional-grade web playground designed for students and developers. Write, test,
+                        and debug HTML, CSS, and JS in a unified environment.</p>
+                    <div class="hero-btns">
+                        <button id="start-btn" class="large-btn">Start Coding Now</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="flux_hero_graphic_1778059329079.png" alt="Flux Tech Graphic">
+                </div>
+            </section>
+
+            <section id="features" class="features-section">
+                <h2>Why Choose FLUX?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Live Preview</h3>
+                        <p>Experience zero-latency updates. Your changes reflect in real-time as you type.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3>Local Persistence</h3>
+                        <p>Work without worry. Your code is automatically cached in your browser.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📂</div>
+                        <h3>Pro Export</h3>
+                        <p>Download your project as structured files or a single integrated HTML document.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Deep Debugging</h3>
+                        <p>Track errors to the exact line with our integrated developer console.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="landing-footer">
+            <p>&copy; 2026 FLUX Interactive • The Modern Student IDE</p>
+        </footer>
+    </div>
+
+    <!-- Console Page -->
+    <div id="console-page" class="page hidden">
+        <div class="container">
+            <header class="console-header">
+                <button id="home-btn" class="small-btn">← Home</button>
+                <h1>FLUX</h1>
+            </header>
+
+            <div class="controls">
+                <button id="run-btn">Run & Preview (Ctrl + Enter)</button>
+                <button id="clear-btn">Clear Console</button>
+                <button id="download-btn">Download .html</button>
+                <button id="download-css-btn">Download .css</button>
+                <button id="download-js-btn">Download .js</button>
+
+                <label class="inline-label">
+                    <input type="checkbox" id="autorun-check"> Auto-Run
+                </label>
+            </div>
+
+            <div class="editor-section">
+                <div class="tabs">
+                    <button class="tab-btn active" id="html-tab">HTML</button>
+                    <button class="tab-btn" id="css-tab">CSS</button>
+                    <button class="tab-btn" id="js-tab">JS</button>
+                </div>
+
+                <div id="html-editor" class="editor-box">
+                    <div class="editor-header">
+                        <label for="html-input">HTML:</label>
+                        <button class="small-btn" onclick="copyCode('html-input')">Copy</button>
+                    </div>
+                    <textarea id="html-input" placeholder="<h1>Hello World</h1>" spellcheck="false"></textarea>
+                </div>
+
+                <div id="css-editor" class="editor-box hidden">
+                    <div class="editor-header">
+                        <label for="css-input">CSS:</label>
+                        <button class="small-btn" onclick="copyCode('css-input')">Copy</button>
+                    </div>
+                    <textarea id="css-input" placeholder="h1 { color: red; }" spellcheck="false"></textarea>
+                </div>
+
+                <div id="js-editor" class="editor-box hidden">
+                    <div class="editor-header">
+                        <label for="js-input">JavaScript:</label>
+                        <button class="small-btn" onclick="copyCode('js-input')">Copy</button>
+                    </div>
+                    <textarea id="js-input" placeholder="console.log('Hello from JS');" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div id="preview-container">
+                    <label>Result Preview:</label>
+                    <iframe id="preview-frame"></iframe>
+                </div>
+
+                <div id="console-container">
+                    <label>Console Output:</label>
+                    <div id="output"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
